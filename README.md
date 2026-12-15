@@ -1,51 +1,93 @@
-# egulu CLI
+<p align="center">
+  <a href="https://egulu.cloud/"><img src="https://raw.githubusercontent.com/Egulu-Cloud/.github/main/profile/egulu.png" width="72" alt="Egulu"></a>
+</p>
 
-Command-line client for the Egulu Cloud HTTP API (`/v1`), generated from the OpenAPI 3.1 contract.
+<h1 align="center">Egulu CLI</h1>
 
-## Get v0.1.0
+<p align="center">Manage Egulu Cloud projects and resources from your terminal or CI runner.</p>
 
-Choose your operating system and CPU from the [release downloads](https://github.com/Egulu-Cloud/cli/releases/tag/v0.1.0). Linux builds support x64 and arm64. The macOS build targets Apple silicon and the Windows build targets x64. The .NET tool package is also available there.
+<p align="center">
+  <a href="https://github.com/Egulu-Cloud/cli/releases/tag/v0.1.0">v0.1.0</a> &nbsp;·&nbsp;
+  <a href="https://docs.egulu.cloud/cli/index.html">Documentation</a> &nbsp;·&nbsp;
+  <a href="https://docs.egulu.cloud/api/">API reference</a> &nbsp;·&nbsp;
+  <a href="https://github.com/Egulu-Cloud/cli/issues">Issues</a> &nbsp;·&nbsp;
+  <a href="https://egulu.cloud/">Egulu Cloud</a>
+</p>
 
-## Installation
+## Install
 
-Download the binary for your platform and name it `egulu` (Windows users should use `egulu.exe`). On Linux or macOS run `chmod +x egulu`. Put the binary in a directory on your PATH, then run `egulu --help`.
+Choose a standalone executable for your computer. Each download links directly to the **v0.1.0** release.
 
-If you prefer the .NET tool, run this from the directory containing the downloaded package.
+| Platform | Intel or AMD 64-bit | Arm 64-bit |
+| --- | --- | --- |
+| Linux | [x64](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu-linux-x64) | [Arm64](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu-linux-arm64) |
+| macOS | — | [Apple silicon](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu-osx-arm64) |
+| Windows | [x64](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu-win-x64.exe) | — |
+
+Compare the file's SHA-256 digest with [SHA256SUMS](SHA256SUMS) before installing it. Use `sha256sum` on Linux, `shasum -a 256` on macOS, or `Get-FileHash` in PowerShell.
+
+On **Linux or macOS**, rename the download to `egulu`. In the download directory, run the following to install it for your user account.
+
+```sh
+mkdir -p "$HOME/.local/bin"
+install -m 755 egulu "$HOME/.local/bin/egulu"
+export PATH="$HOME/.local/bin:$PATH"
+egulu --help
+```
+
+On **Windows**, rename the download to `egulu.exe` and place it in a folder on your user `Path`. Open a new terminal and run `egulu --help`.
+
+<details>
+<summary>Install as a .NET tool</summary>
+
+Download [egulu.0.1.0.nupkg](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu.0.1.0.nupkg) into an empty directory. From that directory, use the .NET 10 SDK to install the tool.
 
 ```sh
 dotnet tool install --global egulu --add-source . --version 0.1.0
+egulu --help
 ```
 
-## Authentication and usage
+</details>
+
+## Sign in and list locations
+
+Sign in with your passkey in the browser. The second command lists available locations without creating any resources.
 
 ```sh
-egulu auth signin --api https://api.egulu.cloud
+egulu auth signin --api https://api.egulu.cloud --portal https://console.egulu.cloud
 egulu locations list --api https://api.egulu.cloud
+```
+
+**Working on a remote machine?** Add `--device` to the sign-in command and follow the instructions on a device with a browser.
+
+To see instances, replace `my-project` and `fi-hel1` with your project and a location from the list.
+
+```sh
 egulu instances list --project my-project --location fi-hel1 --api https://api.egulu.cloud
 ```
 
-Environment variables follow the `PLAT_*` prefix (`PLAT_API`, `PLAT_TOKEN`, `PLAT_CA_FILE`). Long-running mutations wait on `:wait` unless `--no-wait` is passed.
+[Sign-in reference](https://docs.egulu.cloud/cli/auth/signin.html) · [Locations reference](https://docs.egulu.cloud/cli/locations/list.html)
 
-## Exit codes
+## Use the CLI in scripts
 
-- `0`: success
-- `1`: transport or server error
-- `2`: usage error
-- `3`: resource not found
-- `4`: conflict or precondition failure (`409`, `412`)
-- `5`: authentication or permission failure
-- `6`: quota, spend cap, or verification required
-- `7`: approval required
-- `8`: operation wait timed out
+For automation, supply a short-lived access token through `PLAT_TOKEN`. It takes precedence over a saved sign-in. Keep tokens out of command history. Commands that start long-running operations wait for completion by default. Use `--no-wait` to receive the operation immediately.
 
-## Licence
+| Exit | Meaning | What to check |
+| ---: | --- | --- |
+| 0 | Success | Continue the script. |
+| 1 | Connection or service error | Check the API address and connectivity. |
+| 2 | Invalid arguments | Run the command with `--help`. |
+| 3 | Resource missing | Verify the project, location and resource name. |
+| 4 | Conflict or failed precondition | Read the resource again before retrying. |
+| 5 | Authentication or access denied | Check the active identity and permissions. |
+| 6 | Quota, spending limit or verification required | Read the returned reason before retrying. |
+| 7 | Approval required | Complete the approval step. |
+| 8 | Wait timed out | Check the existing operation before resubmitting. |
 
-Licensed under the Apache License, Version 2.0 (`Apache-2.0`). See `LICENSE`.
+## Releases and support
 
-## Downloads and support
+The [v0.1.0 release](https://github.com/Egulu-Cloud/cli/releases/tag/v0.1.0) includes [SHA-256 checksums](SHA256SUMS) and software bills of materials in SPDX format. This project uses the [Apache License 2.0](LICENSE).
 
-[Version 0.1.0](https://github.com/Egulu-Cloud/cli/releases/tag/v0.1.0) includes SHA-256 checksums and a software bill of materials. Download the assets and SHA256SUMS into one directory and run `sha256sum -c SHA256SUMS` on Linux to check the files.
-
-[Developer guide](https://egulu.cloud/developers) · [API reference](https://docs.egulu.cloud/api/) · [Report a problem](https://github.com/Egulu-Cloud/cli/issues) · [Private support](https://egulu.cloud/contact)
-
-Keep tokens, personal information and project data out of public issues.
+- [Report a client issue](https://github.com/Egulu-Cloud/cli/issues) with your CLI version, operating system and CPU architecture. Include a minimal example using sample data.
+- For help with your account or project, email [support@egulu.cloud](mailto:support@egulu.cloud).
+- Report vulnerabilities privately to [security@egulu.cloud](mailto:security@egulu.cloud). Keep tokens, personal information and project details out of public issues.
