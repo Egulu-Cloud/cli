@@ -1,18 +1,12 @@
-<p align="center">
-  <a href="https://egulu.cloud/"><img src="https://raw.githubusercontent.com/Egulu-Cloud/.github/main/profile/egulu.png" width="72" alt="Egulu"></a>
-</p>
+# Egulu CLI
 
-<h1 align="center">Egulu CLI</h1>
+[![Release v0.1.0](docs/release.svg)](https://github.com/Egulu-Cloud/cli/releases/tag/v0.1.0) [![Systems · Linux · macOS · Windows](docs/runtime.svg)](#install) [![Apache License 2.0](docs/license.svg)](LICENSE)
 
-<p align="center">Manage Egulu Cloud projects and resources from your terminal or CI runner.</p>
+Sign in with a passkey, inspect a project and run the same commands in CI.
 
-<p align="center">
-  <a href="https://github.com/Egulu-Cloud/cli/releases/tag/v0.1.0">v0.1.0</a> &nbsp;·&nbsp;
-  <a href="https://docs.egulu.cloud/cli/index.html">Documentation</a> &nbsp;·&nbsp;
-  <a href="https://docs.egulu.cloud/api/">API reference</a> &nbsp;·&nbsp;
-  <a href="https://github.com/Egulu-Cloud/cli/issues">Issues</a> &nbsp;·&nbsp;
-  <a href="https://egulu.cloud/">Egulu Cloud</a>
-</p>
+[**Install**](#install) &nbsp; · &nbsp; [Sign in](#sign-in-and-list-locations) &nbsp; · &nbsp; [Documentation](https://docs.egulu.cloud/cli/index.html) &nbsp; · &nbsp; [API reference](https://docs.egulu.cloud/api/) &nbsp; · &nbsp; [Issues](https://github.com/Egulu-Cloud/cli/issues)
+
+[![TERMINAL example — egulu --help egulu locations list](docs/example.png)](#sign-in-and-list-locations)
 
 ## Install
 
@@ -91,3 +85,5 @@ The [v0.1.0 release](https://github.com/Egulu-Cloud/cli/releases/tag/v0.1.0) inc
 - [Report a client issue](https://github.com/Egulu-Cloud/cli/issues) with your CLI version, operating system and CPU architecture. Include a minimal example using sample data.
 - For help with your account or project, email [support@egulu.cloud](mailto:support@egulu.cloud).
 - Report vulnerabilities privately to [security@egulu.cloud](mailto:security@egulu.cloud). Keep tokens, personal information and project details out of public issues.
+
+[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Egulu Cloud](https://egulu.cloud/)
