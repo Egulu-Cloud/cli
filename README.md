@@ -16,11 +16,47 @@ Sign in with a passkey, inspect a project and run the same commands in CI.
 
 | Platform | Install |
 | --- | --- |
-| .NET 10 SDK | `dotnet tool install --global egulu --version 0.1.0` from [NuGet](https://www.nuget.org/packages/egulu/0.1.0) |
+| .NET 10 SDK | `dotnet tool install --global egulu --version 0.1.1` from [NuGet](https://www.nuget.org/packages/egulu/0.1.1) |
 | macOS on Apple Silicon | `brew install --cask egulu-cloud/tap/egulu` from the [Egulu tap](https://github.com/Egulu-Cloud/homebrew-tap) |
-| Windows x64 | `scoop install https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu.json` |
+| Windows x64 | [Install with Scoop](#scoop) |
+| Arch Linux x86-64 or ARM64 | [Build the package with makepkg](#arch-linux) |
+| Linux x86-64 or ARM64 with Nix | [Run with Nix](#nix) |
 
-For Aspire projects, use the [prerelease CLI](https://www.nuget.org/packages/egulu/0.1.324-alpha), [Egulu.Hosting](https://www.nuget.org/packages/Egulu.Hosting/0.1.324-alpha) and [Egulu.Templates](https://www.nuget.org/packages/Egulu.Templates/0.1.324-alpha). To install the CLI on a new development machine, run `dotnet tool install --global egulu --version 0.1.324-alpha`.
+For Aspire projects, use the [prerelease CLI](https://www.nuget.org/packages/egulu/0.1.325-alpha), [Egulu.Hosting](https://www.nuget.org/packages/Egulu.Hosting/0.1.325-alpha) and [Egulu.Templates](https://www.nuget.org/packages/Egulu.Templates/0.1.325-alpha). To install the CLI on a new development machine, run `dotnet tool install --global egulu --version 0.1.325-alpha`.
+
+### Scoop
+
+Add the Egulu Cloud bucket once, then install the CLI.
+
+```powershell
+scoop bucket add egulu-cloud https://github.com/Egulu-Cloud/cli.git
+scoop install egulu-cloud/egulu
+egulu --version
+```
+
+For a one-time installation, use the [standalone Scoop manifest](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu.json).
+
+### Arch Linux
+
+Use the [PKGBUILD](packaging/arch/PKGBUILD) to package the release for your architecture. Run these commands as a regular user with Git and `base-devel` installed. Review the recipe before running `makepkg`.
+
+```sh
+git clone --depth 1 https://github.com/Egulu-Cloud/cli.git egulu-cli
+cd egulu-cli/packaging/arch
+less PKGBUILD
+makepkg -si
+egulu --version
+```
+
+### Nix
+
+With flakes enabled, run the CLI directly.
+
+```sh
+nix run github:Egulu-Cloud/cli -- --version
+```
+
+To build a local copy, run `nix build github:Egulu-Cloud/cli` in an empty directory, then run `./result/bin/egulu --help`.
 
 ### Linux packages
 
