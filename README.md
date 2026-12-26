@@ -1,3 +1,5 @@
+<img src="./logo.png" width="104" alt="Egulu Cloud">
+
 # Egulu CLI
 
 [![Release v0.1.0](docs/release.svg)](https://github.com/Egulu-Cloud/cli/releases/tag/v0.1.0) [![Systems · Linux · macOS · Windows](docs/runtime.svg)](#install) [![Apache License 2.0](docs/license.svg)](LICENSE)
@@ -9,6 +11,31 @@ Sign in with a passkey, inspect a project and run the same commands in CI.
 [![TERMINAL example — egulu --help egulu locations list](docs/example.png)](#sign-in-and-list-locations)
 
 ## Install
+
+### Package managers
+
+| Platform | Install |
+| --- | --- |
+| .NET 10 SDK | `dotnet tool install --global egulu --version 0.1.0` from [NuGet](https://www.nuget.org/packages/egulu/0.1.0) |
+| macOS on Apple Silicon | `brew install --cask egulu-cloud/tap/egulu` from the [Egulu tap](https://github.com/Egulu-Cloud/homebrew-tap) |
+| Windows x64 | `scoop install https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu.json` |
+
+For Aspire projects, use the [prerelease CLI](https://www.nuget.org/packages/egulu/0.1.324-alpha), [Egulu.Hosting](https://www.nuget.org/packages/Egulu.Hosting/0.1.324-alpha) and [Egulu.Templates](https://www.nuget.org/packages/Egulu.Templates/0.1.324-alpha). To install the CLI on a new development machine, run `dotnet tool install --global egulu --version 0.1.324-alpha`.
+
+### Linux packages
+
+Download the package for your architecture and verify its SHA-256 digest before installing it.
+
+| Format | Intel or AMD 64-bit | Arm 64-bit | SHA-256 |
+| --- | --- | --- | --- |
+| Debian | [amd64](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu_0.1.0-1_amd64.deb) | [arm64](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu_0.1.0-1_arm64.deb) | [Checksums](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/SHA256SUMS-deb) |
+| RPM | [x86_64](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu-0.1.0-1.x86_64.rpm) | [aarch64](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu-0.1.0-1.aarch64.rpm) | [Checksums](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/SHA256SUMS-rpm) |
+
+Open the downloaded file with the system package manager, then run `egulu --help` to verify the installation.
+
+### Standalone downloads
+
+The compressed archives include the executable and license. Choose [Windows x64](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu-0.1.0-win-x64.zip), [macOS Arm64](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu-0.1.0-osx-arm64.tar.gz), [Linux x64](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu-0.1.0-linux-x64.tar.gz) or [Linux Arm64](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu-0.1.0-linux-arm64.tar.gz). Verify the [archive checksums](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/SHA256SUMS-archives) before extracting.
 
 Choose a standalone executable for your computer. Each download links directly to the **v0.1.0** release.
 
@@ -32,7 +59,7 @@ egulu --help
 On **Windows**, rename the download to `egulu.exe` and place it in a folder on your user `Path`. Open a new terminal and run `egulu --help`.
 
 <details>
-<summary>Install as a .NET tool</summary>
+<summary>Install the .NET tool from a local package</summary>
 
 Download [egulu.0.1.0.nupkg](https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu.0.1.0.nupkg) into an empty directory. From that directory, use the .NET 10 SDK to install the tool.
 
