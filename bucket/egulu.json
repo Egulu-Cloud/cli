@@ -1,0 +1,14 @@
+{
+  "version": "0.1.0",
+  "description": "Manage Egulu Cloud resources from the command line.",
+  "homepage": "https://github.com/Egulu-Cloud/cli",
+  "license": "Apache-2.0",
+  "architecture": {
+    "64bit": {
+      "url": "https://github.com/Egulu-Cloud/cli/releases/download/v0.1.0/egulu-win-x64.exe#/egulu.exe",
+      "hash": "47696d75a87638d9919b75e7c0f26edd600134778fcfc76335f9b139292d8411"
+    }
+  },
+  "bin": "egulu.exe",
+  "notes": "Set PLAT_API or supply --api to select the API endpoint."
+}
