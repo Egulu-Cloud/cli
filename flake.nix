@@ -8,11 +8,11 @@
       targets = {
         x86_64-linux = {
           arch = "x64";
-          hash = "sha256-2E2QiWVm3NuXiJukxePstAv7QPP4ZC7B+NuMiHu5BTw=";
+          hash = "sha256-Xg5BgCrcHZwU3HyLMkzyW4ace8LfExOUZuXH7S0YEkU=";
         };
         aarch64-linux = {
           arch = "arm64";
-          hash = "sha256-Nq573jvC5GPvIY6mBzSqQDpI1gaj/iRjRdt3R1e0IM4=";
+          hash = "sha256-J2WhAA3//GCnNBLL1j+geAbHhuquEddp9pbp9RDbBuc=";
         };
       };
     in {
@@ -21,7 +21,7 @@
           pkgs = nixpkgs.legacyPackages.${system};
           egulu = pkgs.stdenvNoCC.mkDerivation rec {
             pname = "egulu";
-            version = "0.1.0";
+            version = "0.1.2";
 
             src = pkgs.fetchurl {
               url = "https://github.com/Egulu-Cloud/cli/releases/download/v${version}/egulu-linux-${target.arch}";
