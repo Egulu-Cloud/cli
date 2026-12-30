@@ -1,5 +1,5 @@
 pkgname=egulu-bin
-pkgver=0.1.0
+pkgver=0.1.2
 pkgrel=1
 pkgdesc='Manage Egulu Cloud resources from the command line'
 arch=('x86_64' 'aarch64')
@@ -13,8 +13,8 @@ source=("egulu-09d20a5.png::https://raw.githubusercontent.com/Egulu-Cloud/cli/09
 sha256sums=('617d8bc786c1bf36b1c9389e8d3cdae3ecc007b3525cce9e76fadfa9d0032c80')
 source_x86_64=("egulu-${pkgver}-x64::${url}/releases/download/v${pkgver}/egulu-linux-x64")
 source_aarch64=("egulu-${pkgver}-arm64::${url}/releases/download/v${pkgver}/egulu-linux-arm64")
-sha256sums_x86_64=('d84d90896566dcdb97889ba4c5e3ecb40bfb40f3f8642ec1f8db8c887bb9053c')
-sha256sums_aarch64=('36ae7bde3bc2e463ef218ea60734aa403a48d606a3fe246345db774757b420ce')
+sha256sums_x86_64=('5e0e41802adc1d9c14dc7c8b324cf25b869c7bc2df13139466e5c7ed2d181245')
+sha256sums_aarch64=('2765a1000dfffc60a73412cbd63fa07806c786eaae11d769f696e9f510db06e7')
 
 package() {
     local cpu=x64
