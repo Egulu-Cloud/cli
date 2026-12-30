@@ -12,13 +12,17 @@ Sign in with a passkey, inspect a project and run the same commands in CI.
 
 ## Install
 
-For the deployment guide, use [the v0.1.2 downloads](#standalone-downloads) or the bundled .NET tool. Check your version with `egulu -v`. Run `egulu` for the quick start and `egulu auth` for sign-in help.
+Install v0.1.2 from [NuGet](https://www.nuget.org/packages/egulu/0.1.2) or use the [standalone downloads](#standalone-downloads). Check your version with `egulu -v`. Run `egulu` for the quick start. To sign in to Egulu Cloud, run the `signin` command under `auth` with the public endpoints.
+
+```sh
+egulu auth signin --api https://api.egulu.cloud --portal https://console.egulu.cloud
+```
 
 ### Package managers
 
 | Platform | Install |
 | --- | --- |
-| .NET 10 SDK (previous NuGet version) | `dotnet tool install --global egulu --version 0.1.1` from [NuGet](https://www.nuget.org/packages/egulu/0.1.1) |
+| .NET 10 SDK | `dotnet tool install --global egulu --version 0.1.2` from [NuGet](https://www.nuget.org/packages/egulu/0.1.2) |
 | macOS on Apple Silicon | `brew install --cask egulu-cloud/tap/egulu` from the [Egulu tap](https://github.com/Egulu-Cloud/homebrew-tap) |
 | Windows x64 | [Install with Scoop](#scoop) |
 | Arch Linux x86-64 or ARM64 | [Build the package with makepkg](#arch-linux) |
@@ -129,7 +133,7 @@ egulu instances list --project my-project --location fi-hel1 --api https://api.e
 
 ## Deploy your first web app
 
-Sign in with the standalone CLI v0.1.2 or later. Run these commands in a terminal. You need an existing project and permission to create a web app.
+Sign in with Egulu CLI v0.1.2 or later. Run these commands in a terminal. You need an existing project and permission to create a web app.
 
 ```sh
 egulu auth signin --api https://api.egulu.cloud --portal https://console.egulu.cloud
